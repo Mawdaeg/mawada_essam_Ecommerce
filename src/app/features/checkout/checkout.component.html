@@ -1,0 +1,24 @@
+<section class="bg-gray-100 p-10 my-14 md:w-1/2 mx-auto shadow">
+    <h1 class="text-center text-4xl my-3">CheckOut</h1>
+
+    <form [formGroup]="checkOutForm">
+
+        <app-input [element]="'text'" [Control]="checkOutForm.get('shippingAddress')?.get('details')" [id]="'details'"
+            [label]="'details'"></app-input>
+
+        <app-input [element]="'input'" [Control]="checkOutForm.get('shippingAddress')?.get('phone')" [id]="'phone'"
+            [label]="'Phone'" [type]="'text'">
+            accept only egypt number
+        </app-input>
+
+        <app-input [element]="'input'" [Control]="checkOutForm.get('shippingAddress')?.get('city')" [id]="'city'"
+            [label]="'city'" [type]="'text'"></app-input>
+
+
+        <div class="flex items-center space-x-10 mt-2">
+            <button class="btn" (click)="submitForm('visa')">Payment By Visa</button>
+            <button class="btn" (click)="submitForm('cash')">Payment By Cash</button>
+        </div>
+
+    </form>
+</section>

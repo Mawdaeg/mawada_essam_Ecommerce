@@ -1,0 +1,28 @@
+<section class="p-6 bg-gray-50">
+    <h1 class="text-3xl mb-4">My Orders</h1>
+
+    @if (isLoading) {
+    <p>Loading orders...</p>
+    } @else {
+    @if (orders.length === 0) {
+    <p>No orders found.</p>
+    } @else {
+    <div class="grid gap-4">
+        @for (order of orders; track order._id) {
+        <div class="p-4 bg-white rounded shadow">
+            <h2 class="text-xl font-semibold">Order #{{ order._id }}</h2>
+            <!-- <p><strong>Status:</strong> {{ order.status }}</p> -->
+            <p><strong>Total Price:</strong> {{ order.totalOrderPrice }} EGP</p>
+
+            <ul class="mt-2 list-disc list-inside">
+                @for (item of order.cartItems; track item._id) {
+                <img [src]="item.product.imageCover" class="w-50  h-50" [alt]="item.product.title">
+                <li>{{ item.product.title }} — {{ item.count }} × {{ item.price }} EGP</li>
+                }
+            </ul>
+        </div>
+        }
+    </div>
+    }
+    }
+</section>

@@ -1,0 +1,18 @@
+<section class="bg-gray-100 py-10 border border-gray-400">
+    <div class="container">
+        <h2 class="text-5xl text-green-800">Brands</h2>
+
+        <div class="parent mt-10 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+            @for (brand of brandstList; track brand._id) {
+            <div class="card">
+                <img [src]="brand.image" class="w-full rounded-t h-60" alt="brand.title">
+                <h3 class="text-3xl text-green-700">{{ brand.slug}}</h3>
+                <h4 class="text-lg py-2">createdAt:{{brand.createdAt}}</h4>
+                <h4 class="text-lg py-2">updatedAt:{{brand.updatedAt}}</h4>
+
+            </div>
+            }
+        </div>
+    </div>
+</section>

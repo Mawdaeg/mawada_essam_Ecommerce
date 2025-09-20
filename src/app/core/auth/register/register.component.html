@@ -1,0 +1,275 @@
+<section class="bg-gray-100 border border-gray-200 p-10 shadow-md md:w-1/2 my-14 mx-auto ">
+    <div class="text-center mb-6 font-light text-3xl">Redister Now</div>
+    <form [formGroup]="registerForm" (ngSubmit)="submitForm()">
+
+
+        @let nameControl = registerForm.get('name');
+        @let emailControl = registerForm.get('email');
+        @let passwordControl = registerForm.get('password');
+        @let phoneControl = registerForm.get('phone');
+
+        <div class="relative mb-2">
+            <input [class]="{
+                'border-green-700':nameControl?.valid,
+                'border-red-700': nameControl?.invalid && nameControl?.touched 
+            }" formControlName="name" type="text" id="name"
+                class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                placeholder=" " />
+            <label [class]="{
+                'text-green-700':nameControl?.valid,
+                'text-red-700': nameControl?.invalid && nameControl?.touched 
+            }" for="name"
+                class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+                Name</label>
+        </div>
+
+
+        @if(nameControl?.errors && nameControl?.touched) {
+        <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+            role="alert">
+            <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
+            </svg>
+            <span class="sr-only">Danger</span>
+            <div>
+                <span class="font-medium">Ensure that these requirements are met:</span>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(nameControl?.getError('required')){
+                    <li>Input is required</li>
+                    }
+
+                    @if (nameControl?.getError('minlength')) {
+                    <li>Input should be more than or equal 2 charcs</li>
+                    }
+                    @if(nameControl?.getError('maxlength')){
+                    <li>Input should be less than or equal 20 charcs</li>
+                    }
+
+
+
+                </ul>
+            </div>
+        </div>
+        }
+
+        <div class="relative mb-2">
+            <input [class]="{
+                'border-green-700':emailControl?.valid,
+                'border-red-700': emailControl?.invalid && emailControl?.touched 
+            }" formControlName="email" type="email" id="email"
+                class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                placeholder=" " />
+            <label [class]="{
+                'text-green-700':emailControl?.valid,
+                'text-red-700': emailControl?.invalid && emailControl?.touched 
+            }" for="email"
+                class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+                Email</label>
+        </div>
+
+        @if(emailControl?.errors && emailControl?.touched) {
+        <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+            role="alert">
+            <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
+            </svg>
+            <span class="sr-only">Danger</span>
+            <div>
+                <span class="font-medium">Ensure that these requirements are met:</span>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(emailControl?.getError('required')){
+                    <li>Input is required</li>
+                    }
+
+                    @if (emailControl?.getError('email')) {
+                    <li>Please enter a valid email address</li>
+                    }
+                </ul>
+            </div>
+        </div>
+        }
+
+        <div class="relative mb-2">
+            <input [class]="{
+                'border-green-700':passwordControl?.valid,
+                'border-red-700': passwordControl?.invalid && passwordControl?.touched 
+            }" formControlName="password" [type]="flag ? 'password' :'text'" id="password"
+                class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                placeholder=" " />
+            <label [class]="{
+                'text-green-700':passwordControl?.valid,
+                'text-red-700': passwordControl?.invalid && passwordControl?.touched 
+            }" for="password"
+                class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+                Password</label>
+            <span (click)="flag = !flag" class="absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer">
+                @if (flag){
+                <i class="fas fa-eye"></i>
+                }@else{
+                <i class="fas fa-eye-slash"></i>
+                }
+
+            </span>
+        </div>
+
+        @if(passwordControl?.errors && passwordControl?.touched) {
+        <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+            role="alert">
+            <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
+            </svg>
+            <span class="sr-only">Danger</span>
+            <div>
+                <span class="font-medium">Ensure that these requirements are met:</span>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(passwordControl?.getError('required')){
+                    <li>Input is required</li>
+                    }
+
+                    @if (passwordControl?.getError('pattern')) {
+                    <li>Castom field should match the pattern</li>
+                    }
+                </ul>
+            </div>
+        </div>
+        }
+
+        <div class="relative mb-2">
+            <input [class]="{
+                'border-green-700':passwordControl?.valid,
+                'border-red-700': passwordControl?.invalid && passwordControl?.touched 
+            }" formControlName="rePassword" [type]="flag ? 'password' :'text'" id="rePassword"
+                class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                placeholder=" " />
+            <label [class]="{
+                'text-green-700':passwordControl?.valid,
+                'text-red-700': passwordControl?.invalid && passwordControl?.touched 
+            }" for="rePassword"
+                class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+                Repassword</label>
+            <span (click)="flag = !flag" class="absolute top-1/2 end-4 -translate-y-1/2 cursor-pointer">
+                @if (flag){
+                <i class="fas fa-eye"></i>
+                }@else{
+                <i class="fas fa-eye-slash"></i>
+                }
+
+            </span>
+        </div>
+
+        @if(registerForm.getError('mismatch') && passwordControl?.touched) {
+        <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+            role="alert">
+            <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
+            </svg>
+            <span class="sr-only">Danger</span>
+            <div>
+                <span class="font-medium">Ensure that these requirements are met:</span>
+                <ul class="mt-1.5 list-disc list-inside">
+                    <li>Password confirmation is incorrect</li>
+                </ul>
+            </div>
+        </div>
+        }
+
+        <div class="relative mb-2">
+            <input [class]="{
+                'border-green-700':phoneControl?.valid,
+                'border-red-700': phoneControl?.invalid && phoneControl?.touched 
+            }" formControlName="phone" type="tel" id="phone"
+                class="block rounded-t-lg px-2.5 pb-2.5 pt-5 w-full text-sm text-gray-900 bg-gray-50 dark:bg-gray-700 border-0 border-b-2 border-gray-300 appearance-none dark:text-white dark:border-gray-600 dark:focus:border-blue-500 focus:outline-none focus:ring-0 focus:border-blue-600 peer"
+                placeholder=" " />
+            <label [class]="{
+                'text-green-700':phoneControl?.valid,
+                'text-red-700': phoneControl?.invalid && phoneControl?.touched 
+            }" for="phone"
+                class="absolute text-sm text-gray-500 dark:text-gray-400 duration-300 transform -translate-y-4 scale-75 top-4 z-10 origin-[0] start-2.5 peer-focus:text-blue-600 peer-focus:dark:text-blue-500 peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-4 rtl:peer-focus:translate-x-1/4 rtl:peer-focus:left-auto">
+                Phone</label>
+        </div>
+
+        @if(phoneControl?.errors && phoneControl?.touched) {
+        <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+            role="alert">
+            <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
+            </svg>
+            <span class="sr-only">Danger</span>
+            <div>
+                <span class="font-medium">Ensure that these requirements are met:</span>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(phoneControl?.getError('required')){
+                    <li>Input is required</li>
+                    }
+
+                    @if (phoneControl?.getError('pattern')) {
+                    <li>Accept only eqypt phone numbers</li>
+                    }
+                </ul>
+            </div>
+        </div>
+        }
+
+
+        <button [disabled]="isLoading" class="btn mt-4">Register
+            @if (isLoading){
+            <i class="fas fa-spinner animate-spin"></i>
+            }
+        </button>
+
+        @if(msgError){
+        <P class="text-center text-red-900 mt-4"> {{msgError}} </P>
+        }
+
+    </form>
+
+
+
+
+    <!-- @if(email.errors && email.touched) {
+        <div class="flex p-4 mb-4 text-sm text-red-800 rounded-lg bg-red-50 dark:bg-gray-800 dark:text-red-400"
+            role="alert">
+            <svg class="shrink-0 inline w-4 h-4 me-3 mt-[2px]" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+                fill="currentColor" viewBox="0 0 20 20">
+                <path
+                    d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5ZM9.5 4a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3ZM12 15H8a1 1 0 0 1 0-2h1v-3H8a1 1 0 0 1 0-2h2a1 1 0 0 1 1 1v4h1a1 1 0 0 1 0 2Z" />
+            </svg>
+            <span class="sr-only">Danger</span>
+            <div>
+                <span class="font-medium">Ensure that these requirements are met:</span>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(email.getError('required')){
+                    <li>Input is required</li>
+                    }
+ 
+                     <li>Input should be more than or equal 2 charcs</li>
+                    <li>Input should be less than or equal 20 charcs</li> 
+
+                    @if(email.getError('email')){
+                    <li>Please enter a valid email address</li>
+                    }
+
+                    <li>Accept only eqypt phone nimbers</li>
+                    <li>Password confirmation is incorrect</li>
+
+                </ul>
+            </div>
+        </div>
+        } -->
+
+
+
+
+
+
+</section>
